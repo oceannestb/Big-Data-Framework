@@ -104,7 +104,7 @@ print("Exercise 2 unmatched order count:", unmatched_orders.count())
 
 # Exercise 3: DataFrame equivalent and explain()
 orders_df = spark.read.csv("orders.csv", header=True, inferSchema=True)
-df_user_qty = orders_df.groupBy("user_id").agg(F.sum("quantity").alias("total_quantity"))
+df_user_qty = orders_df.groupBy("user_uuid").agg(F.sum("quantity").alias("total_quantity"))
 print("Exercise 3 DataFrame plan:")
 df_user_qty.explain()
 
